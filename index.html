@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Garger Store - Jual Beli Akun ML, WDP, Top Up Diamond</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+    
+    :root {
+      --primary: #7c3aed;
+      --secondary: #06b6d4;
+      --dark: #0a0a0f;
+      --dark2: #13131a;
+      --dark3: #1e1e2d;
+    }
+    
+    * { font-family: 'Rajdhani', sans-serif; }
+    .font-orbitron { font-family: 'Orbitron', sans-serif; }
+    
+    body {
+      background: var(--dark);
+      background-image: 
+        radial-gradient(circle at 20% 50%, rgba(124, 58, 237, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(6, 182, 212, 0.15) 0%, transparent 50%),
+        linear-gradient(180deg, var(--dark) 0%, var(--dark2) 100%);
+      min-height: 100vh;
+    }
+    
+    .glass {
+      background: rgba(30, 30, 45, 0.6);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(124, 58, 237, 0.2);
+    }
+    
+    .glow { box-shadow: 0 0 20px rgba(124, 58, 237, 0.4), inset 0 0 20px rgba(124, 58, 237, 0.1); }
+    .glow-cyan { box-shadow: 0 0 20px rgba(6, 182, 212, 0.4), inset 0 0 20px rgba(6, 182, 212, 0.1); }
+    
+    .card-hover { transition: all 0.3s ease; }
+    .card-hover:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 10px 40px rgba(124, 58, 237, 0.5);
+    }
+    
+    .neon-text { text-shadow: 0 0 10px rgba(124, 58, 237, 0.8), 0 0 20px rgba(124, 58, 237, 0.6); }
+    
+    .btn-gradient {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      transition: all 0.3s ease;
+    }
+    .btn-gradient:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(124, 58, 237, 0.6);
+    }
+    
+    .nav-active {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.4) 0%, rgba(6, 182, 212, 0.4) 100%);
+      border-bottom: 3px solid var(--secondary);
+      color: #fff !important;
+    }
+    
+    .nav-link {
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    .nav-link:hover { color: var(--secondary); }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--secondary);
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+    
+    /* Search Gaming Style */
+    .search-gaming {
+      font-family: 'Orbitron', sans-serif !important;
+      font-weight: 900;
+      color: #000 !important;
+      background: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
+      border: 2px solid #7c3aed;
+      box-shadow: 0 0 20px rgba(124, 58, 237, 0.6), inset 0 0 15px rgba(255,255,255,0.3);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 14px;
+    }
+    .search-gaming::placeholder {
+      color: rgba(0,0,0,0.5) !important;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+    }
+    .search-gaming:focus {
+      outline: none;
+      box-shadow: 0 0 30px rgba(6, 182, 212, 1), inset 0 0 20px rgba(255,255,255,0.4);
+      border-color: #06b6d4;
+    }
+    
+    .page { display: none; animation: slideIn 0.4s ease; }
+    .page.active { display: block; }
+    
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    .animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+    
+    .scrollbar::-webkit-scrollbar { width: 8px; }
+    .scrollbar::-webkit-scrollbar-track { background: var(--dark2); }
+    .scrollbar::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+    
+    .modal { display: none; animation: fadeIn 0.3s ease; }
+    .modal.active { display: flex; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  </style>
+</head>
+<body class="text-gray-100">
+  
+  <!-- Top Search Bar - Nempel Terus -->
+  <div class="glass sticky top-0 z-50 border-b border-purple-500/30 py-3">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 flex-1">
+          <i class="fas fa-terminal text-cyan-400 text-xl animate-pulse-glow"></i>
+          <input type="text" id="globalSearch" placeholder=" Search Kebutuhan Anda " 
+            class="search-gaming flex-1 rounded-lg px-4 py-2.5" onkeyup="handleGlobalSearch(event)">
+        </div>
+        <button onclick="toggleCart()" class="relative glass px-4 py-2.5 rounded-lg hover:glow transition">
+          <i class="fas fa-shopping-cart"></i>
+          <span id="cartCount" class="absolute -top-2 -right-2 bg-cyan-500 text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold text-black">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="glass border-b border-purple-500/30">
+    <div class="container mx-auto px-4 py-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3 cursor-pointer" onclick="showPage('home')">
+          <div class="w-10 h-10 rounded-lg btn-gradient flex items-center justify-center glow">
+            <i class="fas fa-gamepad text-xl"></i>
+          </div>
+          <h1 class="text-2xl font-bold font-orbitron neon-text">GARGER STORE</h1>
+        </div>
+        
+        <nav class="hidden md:flex items-center gap-1">
+          <button onclick="showPage('home')" class="nav-link px-4 py-2 rounded-lg font-semibold" data-page="home">
+            <i class="fas fa-home mr-2"></i>HOME
+          </button>
+          <button onclick="showPage('akun')" class="nav-link px-4 py-2 rounded-lg font-semibold" data-page="akun">
+            <i class="fas fa-crown mr-2"></i>AKUN ML
+          </button>
+          <button onclick="showPage('wdp')" class="nav-link px-4 py-2 rounded-lg font-semibold" data-page="wdp">
+            <i class="fas fa-calendar-week mr-2"></i>WDP
+          </button>
+          <button onclick="showPage('topup')" class="nav-link px-4 py-2 rounded-lg font-semibold" data-page="topup">
+            <i class="fas fa-gem mr-2"></i>TOP UP
+          </button>
+          <button onclick="showPage('joki')" class="nav-link px-4 py-2 rounded-lg font-semibold" data-page="joki">
+            <i class="fas fa-trophy mr-2"></i>JOKI
+          </button>
+        </nav>
+        
+        <div class="flex items-center gap-3">
+          <button onclick="showLogin()" class="btn-gradient px-6 py-2 rounded-lg font-semibold hidden md:block">
+            <i class="fas fa-user mr-2"></i>LOGIN
+          </button>
+          <button onclick="toggleMobileMenu()" class="md:hidden glass px-3 py-2 rounded-lg">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+      
+      <!-- Mobile Menu -->
+      <div id="mobileMenu" class="hidden md:hidden mt-4 glass rounded-lg p-4 space-y-2">
+        <button onclick="showPage('home')" class="block w-full text-left py-2 hover:text-purple-400">HOME</button>
+        <button onclick="showPage('akun')" class="block w-full text-left py-2 hover:text-purple-400">AKUN ML</button>
+        <button onclick="showPage('wdp')" class="block w-full text-left py-2 hover:text-purple-400">WDP</button>
+        <button onclick="showPage('topup')" class="block w-full text-left py-2 hover:text-purple-400">TOP UP</button>
+        <button onclick="showPage('joki')" class="block w-full text-left py-2 hover:text-purple-400">JOKI</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE: HOME -->
+  <div id="page-home" class="page active">
+    <section class="relative py-20 overflow-hidden">
+      <div class="absolute inset-0 opacity-20">
+        <div class="absolute top-20 left-10 w-72 h-72 bg-purple-600 rounded-full blur-3xl animate-pulse-glow"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-cyan-600 rounded-full blur-3xl animate-pulse-glow"></div>
+      </div>
+      
+      <div class="container mx-auto px-4 relative z-10">
+        <div class="text-center max-w-4xl mx-auto">
+          <div class="inline-block glass px-6 py-3 rounded-full mb-6 glow-cyan">
+            <span class="text-cyan-400 font-bold font-orbitron"><i class="fas fa-bolt mr-2"></i>PROSES INSTAN 24/7</span>
+          </div>
+          <h2 class="text-5xl md:text-7xl font-black font-orbitron mb-6 leading-tight">
+            <span class="neon-text">GARGER STORE</span><br>
+            <span class="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">MOBILE LEGENDS</span>
+          </h2>
+          <p class="text-gray-300 text-xl mb-8">Jual beli akun ML, WDP murah, top up diamond termurah se-Indonesia. Aman, cepat, terpercaya sejak 2022.</p>
+          
+          <div class="flex flex-wrap gap-4 justify-center mb-8">
+            <div class="glass px-6 py-4 rounded-xl">
+              <div class="text-3xl font-bold text-purple-400">10K+</div>
+              <div class="text-sm text-gray-400">Transaksi</div>
+            </div>
+            <div class="glass px-6 py-4 rounded-xl">
+              <div class="text-3xl font-bold text-cyan-400">4.8★</div>
+              <div class="text-sm text-gray-400">Rating</div>
+            </div>
+            <div class="glass px-6 py-4 rounded-xl">
+              <div class="text-3xl font-bold text-purple-400">24/7</div>
+              <div class="text-sm text-gray-400">Support</div>
+            </div>
+          </div>
+          
+          <div class="flex gap-4 justify-center">
+            <button onclick="showPage('akun')" class="btn-gradient px-8 py-4 rounded-lg font-bold text-lg">
+              <i class="fas fa-shopping-bag mr-2"></i>MULAI BELANJA
+            </button>
+            <button onclick="showContact()" class="glass px-8 py-4 rounded-lg font-bold text-lg hover:glow transition">
+              <i class="fab fa-whatsapp mr-2"></i>HUBUNGI CS KAMI
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Category -->
+    <section class="container mx-auto px-4 py-12">
+      <h3 class="text-3xl font-bold font-orbitron text-center mb-8 neon-text">PILIH KATEGORI</h3>
+      <div class="grid md:grid-cols-4 gap-6">
+        <div onclick="showPage('akun')" class="glass rounded-xl p-6 text-center card-hover cursor-pointer">
+          <i class="fas fa-crown text-5xl text-yellow-400 mb-4"></i>
+          <h4 class="text-xl font-bold mb-2">AKUN ML</h4>
+          <p class="text-sm text-gray-400">Sultan, Collector, KOF</p>
+        </div>
+        <div onclick="showPage('wdp')" class="glass rounded-xl p-6 text-center card-hover cursor-pointer">
+          <i class="fas fa-calendar-week text-5xl text-cyan-400 mb-4"></i>
+          <h4 class="text-xl font-bold mb-2">WDP</h4>
+          <p class="text-sm text-gray-400">Weekly Pass Murah</p>
+        </div>
+        <div onclick="showPage('topup')" class="glass rounded-xl p-6 text-center card-hover cursor-pointer">
+          <i class="fas fa-gem text-5xl text-purple-400 mb-4"></i>
+          <h4 class="text-xl font-bold mb-2">TOP UP</h4>
+          <p class="text-sm text-gray-400">Diamond Instan</p>
+        </div>
+        <div onclick="showPage('joki')" class="glass rounded-xl p-6 text-center card-hover cursor-pointer">
+          <i class="fas fa-trophy text-5xl text-green-400 mb-4"></i>
+          <h4 class="text-xl font-bold mb-2">JOKI</h4>
+          <p class="text-sm text-gray-400">Push Rank & MMR</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PAGE: AKUN ML -->
+  <div id="page-akun" class="page">
+    <section class="container mx-auto px-4 py-12">
+      <div class="mb-8">
+        <h3 class="text-4xl font-black font-orbitron neon-text mb-2"><i class="fas fa-crown text-yellow-400 mr-3"></i>AKUN ML PREMIUM</h3>
+        <p class="text-gray-400">Akun Sultan, Skin Collector, Legend, KOF - Garansi 100%</p>
+      </div>
+      <div id="productGrid" class="grid md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+    </section>
+  </div>
+
+<!-- PAGE: WDP -->
+<div id="page-wdp" class="page">
+  <section class="container mx-auto px-4 py-12">
+    <div class="max-w-2xl mx-auto">
+      <div class="glass rounded-2xl overflow-hidden glow-cyan">
+        
+        <!-- Gambar Di Atas -->
+        <div class="relative">
+          <img src="https://cdn.unipin.com/images/content_image_pages/1714633621-wdp-ml-pengertian-jumlah-diamond-dan-cara-top-up-termurah.jpg" 
+               alt="Weekly Diamond Pass" 
+               class="w-full h-64 md:h-80 object-cover">
+          <div class="absolute top-4 right-4 bg-red-500 px-4 py-2 rounded-full font-bold font-orbitron animate-pulse-glow">
+            -50% FLASH SALE
+          </div>
+          <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-dark2 to-transparent h-24"></div>
+        </div>
+
+        <!-- Keterangan Di Bawah -->
+        <div class="p-6 md:p-8">
+          <div class="flex items-center gap-3 mb-4">
+            <i class="fas fa-calendar-week text-4xl text-cyan-400"></i>
+            <div>
+              <h3 class="text-3xl font-black font-orbitron neon-text">WEEKLY DIAMOND PASS</h3>
+              <p class="text-gray-400 text-sm">Paket Diamond Termurah & Tercepat</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 mb-6">
+            <div class="glass rounded-lg p-4 text-center">
+              <div class="text-3xl font-black text-purple-400 font-orbitron">220</div>
+              <div class="text-xs text-gray-400">DIAMOND INSTAN</div>
+            </div>
+            <div class="glass rounded-lg p-4 text-center">
+              <div class="text-3xl font-black text-cyan-400 font-orbitron">20</div>
+              <div class="text-xs text-gray-400">DM / HARI</div>
+            </div>
+            <div class="glass rounded-lg p-4 text-center">
+              <div class="text-3xl font-black text-green-400 font-orbitron">7</div>
+              <div class="text-xs text-gray-400">HARI TOTAL</div>
+            </div>
+          </div>
+
+          <div class="space-y-3 mb-6">
+            <div class="flex items-center gap-3 glass p-3 rounded-lg">
+              <i class="fas fa-bolt text-yellow-400 text-xl"></i>
+              <span class="font-semibold">Proses 1-5 Menit Via ID Server</span>
+            </div>
+            <div class="flex items-center gap-3 glass p-3 rounded-lg">
+              <i class="fas fa-shield-alt text-green-400 text-xl"></i>
+              <span class="font-semibold">Legal 100% - Anti Banned Moonton</span>
+            </div>
+            <div class="flex items-center gap-3 glass p-3 rounded-lg">
+              <i class="fas fa-undo text-cyan-400 text-xl"></i>
+              <span class="font-semibold">Garansi Uang Kembali Jika Gagal</span>
+            </div>
+          </div>
+
+          <div class="border-t border-purple-500/30 pt-6 mb-6">
+            <div class="flex items-baseline justify-center gap-4 mb-2">
+              <span class="text-5xl font-black text-cyan-400 font-orbitron">Rp 25.000</span>
+              <span class="text-2xl text-gray-500 line-through">Rp 50.000</span>
+            </div>
+            <div class="text-center text-sm text-gray-400">
+              <i class="fas fa-fire text-red-400 mr-1"></i>Terjual 2.847x bulan ini
+            </div>
+          </div>
+          
+          <!-- FORM CHECKOUT LANGSUNG WDP -->
+
+</div>
+            </label>
+            
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-3">
+            <button onclick="addToCart('WDP 7 Hari', 25000, 'wdp')" 
+              class="glass w-full py-4 rounded-lg font-bold font-orbitron hover:glow transition">
+             
+              <i class="fas fa-cart-plus mr-2"></i>+ KERANJANG
+            </button>
+            
+           
+          </div>
+
+          <div class="mt-4 text-center text-xs text-gray-500">
+            <i class="fas fa-lock mr-1"></i>Transaksi aman & terenkripsi
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PAGE: TOP UP -->
+  <div id="page-topup" class="page">
+    <section class="container mx-auto px-4 py-12">
+      <div class="mb-8">
+        <h3 class="text-4xl font-black font-orbitron neon-text mb-2">
+          <i class="fas fa-gem text-purple-400 mr-3"></i>TOP UP DIAMOND
+        </h3>
+        <p class="text-gray-400">Proses 1-5 menit, legal 100%, harga termurah</p>
+      </div>
+      <div class="grid md:grid-cols-4 lg:grid-cols-6 gap-4" id="diamondGrid"></div>
+    </section>
+  </div>
+
+  <!-- PAGE: JOKI -->
+  <div id="page-joki" class="page">
+    <section class="container mx-auto px-4 py-12">
+      <div class="mb-8">
+        <h3 class="text-4xl font-black font-orbitron neon-text mb-2">
+          <i class="fas fa-trophy text-yellow-400 mr-3"></i>JOKI RANK & MMR
+        </h3>
+        <p class="text-gray-400">Garansi naik, WR terjaga, pilot pro player</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6" id="jokiGrid"></div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer class="glass mt-20 border-t border-purple-500/30">
+    <div class="container mx-auto px-4 py-12">
+      <div class="grid md:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-lg btn-gradient flex items-center justify-center glow">
+              <i class="fas fa-gamepad"></i>
+            </div>
+            <h4 class="text-xl font-bold font-orbitron">GARGER SHOP</h4>
+          </div>
+          <p class="text-gray-400 text-sm">Marketplace terpercaya untuk semua kebutuhan Mobile Legends kamu sejak 2022.</p>
+        </div>
+        
+        <div>
+          <h5 class="font-bold mb-4 text-purple-400">Produk</h5>
+          <ul class="space-y-2 text-gray-400 text-sm">
+            <li><button onclick="showPage('akun')" class="hover:text-purple-400">Akun ML</button></li>
+            <li><button onclick="showPage('wdp')" class="hover:text-purple-400">Weekly Diamond Pass</button></li>
+            <li><button onclick="showPage('topup')" class="hover:text-purple-400">Top Up Diamond</button></li>
+            <li><button onclick="showPage('joki')" class="hover:text-purple-400">Joki Rank</button></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h5 class="font-bold mb-4 text-purple-400">Bantuan</h5>
+          <ul class="space-y-2 text-gray-400 text-sm">
+            <li><button onclick="showFAQ()" class="hover:text-purple-400">FAQ</button></li>
+          
+          </ul>
+        </div>
+        
+        <div>
+          <h5 class="font-bold mb-4 text-purple-400">Pembayaran</h5>
+          <div class="flex flex-wrap gap-2">
+            <div class="glass px-3 py-2 rounded text-xs">DANA</div>
+            <div class="glass px-3 py-2 rounded text-xs">OVO</div>
+            <div class="glass px-3 py-2 rounded text-xs">GoPay</div>
+            <div class="glass px-3 py-2 rounded text-xs">QRIS</div>
+            <div class="glass px-3 py-2 rounded text-xs">BCA</div>
+            <div class="glass px-3 py-2 rounded text-xs">Mandiri</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="border-t border-purple-500/30 mt-8 pt-8 text-center text-gray-400 text-sm">
+        <p>&copy; 2026 Garger Store. Not affiliated with Moonton.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Sidebar -->
+  <div id="cartSidebar" class="fixed right-0 top-0 h-full w-96 glass border-l border-purple-500/30 transform translate-x-full transition-transform z-50 overflow-y-auto scrollbar">
+    <div class="p-6">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-2xl font-bold font-orbitron">KERANJANG</h3>
+        <button onclick="toggleCart()" class="text-gray-400 hover:text-white">
+          <i class="fas fa-times text-xl"></i>
+        </button>
+      </div>
+      
+      <div id="cartItems" class="space-y-4 mb-6">
+        <p class="text-gray-400 text-center py-8">Keranjang kosong</p>
+      </div>
+      
+      <div class="border-t border-purple-500/30 pt-4 mb-4">
+        <div class="flex justify-between mb-2">
+          <span class="text-gray-400">Subtotal</span>
+          <span class="font-bold" id="cartSubtotal">Rp 0</span>
+        </div>
+        <div class="flex justify-between text-xl font-bold">
+          <span>Total</span>
+          <span class="text-cyan-400" id="cartTotal">Rp 0</span>
+        </div>
+      </div>
+      
+      <button onclick="checkout()" class="btn-gradient w-full py-3 rounded-lg font-bold">
+        <i class="fas fa-credit-card mr-2"></i>CHECKOUT
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal fixed inset-0 bg-black/80 items-center justify-center z-50 p-4">
+    <div class="glass rounded-2xl p-8 max-w-md w-full glow">
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      { id: 1, name: 'Akun Polosan EX 128', price: 150000, type: 'akun', img: 'y/1.jpg', desc: 'Full Spek PC WA ya', tag: 'NEW' },
+      { id: 2, name: 'Akun Ganteng EX 123', price: 550000, type: 'akun', img: 'y/2.jpg', desc: 'Fanny AOT , Nolan 11.11 , Gusion KOF , Haya 11.11, Full Spek Chat WA', tag: 'BEST' },
+      ]
+      
+     
+
+    const diamonds = [
+      { dm: 3, price: 900 }, { dm: 59, price: 14300 }, { dm: 240, price: 59100 },
+      { dm: 296, price: 73000 }, { dm: 408, price: 102800 }, { dm: 568, price: 139000 },
+      { dm: 875, price: 214800 }, { dm: 2010, price: 469100 }, { dm: 4830, price: 1132009 },
+      
+      
+    ];
+
+    const jokiPackages = [
+      { name: 'Epic to Legend', price: 150000, desc: 'Garansi 100% naik', time: '1-3 hari' },
+      { name: 'Legend to Mythic', price: 300000, desc: 'WR terjaga, no minus', time: '3-5 hari' },
+      { name: 'Mythic to Glory', price: 500000, desc: 'Push MG 600+', time: '5-7 hari' },
+    ];
+
+    let cart = [];
+    let currentPage = 'home';
+    let allItems = [
+      ...products.map(p => ({...p, category: 'akun'})),
+      ...diamonds.map(d => ({name: `${d.dm} Diamond`, price: d.price, type: 'diamond', category: 'topup'})),
+      ...jokiPackages.map(j => ({name: `Joki ${j.name}`, price: j.price, type: 'joki', category: 'joki', desc: j.desc})),
+      {name: 'WDP 7 Hari', price: 25000, type: 'wdp', category: 'wdp', desc: 'Weekly Diamond Pass'}
+    ];
+
+    // Page Navigation
+    function showPage(pageName) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(`page-${pageName}`).classList.add('active');
+      
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('nav-active');
+        if (link.dataset.page === pageName) link.classList.add('nav-active');
+      });
+      
+      currentPage = pageName;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById('mobileMenu').classList.add('hidden');
+    }
+
+    // Global Search
+    function handleGlobalSearch(e) {
+      if (e.key === 'Enter') {
+        const query = e.target.value.toLowerCase().trim();
+        if (!query) return;
+        
+        const results = allItems.filter(item => 
+          item.name.toLowerCase().includes(query) || 
+          (item.desc && item.desc.toLowerCase().includes(query))
+        );
+        
+        if (results.length > 0) {
+          showSearchResults(results, query);
+        } else {
+          showToast('Item tidak ditemukan!', 'error');
+        }
+      }
+    }
+
+    function showSearchResults(results, query) {
+      showModal(`
+        <h3 class="text-2xl font-bold font-orbitron mb-4">HASIL SCAN: "${query.toUpperCase()}"</h3>
+        <div class="space-y-3 max-h-96 overflow-y-auto scrollbar">
+          ${results.map(item => `
+            <div class="glass p-4 rounded-lg flex items-center justify-between">
+              <div>
+                <div class="font-bold">${item.name}</div>
+                <div class="text-sm text-purple-400">Rp ${item.price.toLocaleString('id-ID')}</div>
+              </div>
+              <button onclick="addToCart('${item.name}', ${item.price}, '${item.type}'); closeModal();" 
+                class="btn-gradient px-4 py-2 rounded-lg text-sm font-bold">
+                ADD
+              </button>
+            </div>
+          `).join('')}
+        </div>
+        <button onclick="closeModal()" class="glass w-full py-3 rounded-lg font-bold mt-4">TUTUP</button>
+      `);
+    }
+
+    // Render Functions
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = products.map(p => `
+        <div class="glass rounded-xl overflow-hidden card-hover">
+          ${p.tag ? `<div class="absolute top-3 left-3 bg-red-500 px-3 py-1 rounded-full text-xs font-bold z-10">${p.tag}</div>` : ''}
+          <img src="${p.img}" alt="${p.name}" class="w-full h-48 object-cover">
+          <div class="p-4">
+            <h4 class="font-bold text-lg mb-2">${p.name}</h4>
+            <p class="text-sm text-gray-400 mb-3">${p.desc}</p>
+            <div class="flex items-center justify-between">
+              <span class="text-2xl font-bold text-purple-400">Rp ${p.price.toLocaleString('id-ID')}</span>
+              <button onclick="addToCart('${p.name}', ${p.price}, 'akun')" class="btn-gradient px-4 py-2 rounded-lg text-sm font-bold">
+                <i class="fas fa-cart-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderDiamonds() {
+      const grid = document.getElementById('diamondGrid');
+      grid.innerHTML = diamonds.map(d => `
+        <div class="glass rounded-xl p-4 text-center card-hover cursor-pointer" onclick="addToCart('${d.dm} Diamond', ${d.price}, 'diamond')">
+          <i class="fas fa-gem text-3xl text-cyan-400 mb-2"></i>
+          <div class="text-xl font-bold">${d.dm}</div>
+          <div class="text-xs text-gray-400 mb-2">Diamond</div>
+          <div class="text-lg font-bold text-purple-400">Rp ${d.price.toLocaleString('id-ID')}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderJoki() {
+      const grid = document.getElementById('jokiGrid');
+      grid.innerHTML = jokiPackages.map(j => `
+        <div class="glass rounded-xl p-6 card-hover">
+          <div class="flex items-center justify-between mb-4">
+            <i class="fas fa-trophy text-4xl text-yellow-400"></i>
+            <span class="glass px-3 py-1 rounded-full text-xs">${j.time}</span>
+          </div>
+          <h4 class="text-xl font-bold mb-2">${j.name}</h4>
+          <p class="text-sm text-gray-400 mb-4">${j.desc}</p>
+          <div class="flex items-center justify-between">
+            <span class="text-2xl font-bold text-cyan-400">Rp ${j.price.toLocaleString('id-ID')}</span>
+            <button onclick="addToCart('Joki ${j.name}', ${j.price}, 'joki')" class="btn-gradient px-4 py-2 rounded-lg text-sm font-bold">
+              ORDER
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+       // Cart Functions
+    function addToCart(name, price, type) {
+      cart.push({ name, price, type, id: Date.now() });
+      updateCart();
+      showToast(`${name} ditambahkan ke keranjang!`);
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(item => item.id !== id);
+      updateCart();
+    }
+
+    function updateCart() {
+      const cartItems = document.getElementById('cartItems');
+      const cartCount = document.getElementById('cartCount');
+      const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+      
+      cartCount.textContent = cart.length;
+      
+      if (cart.length === 0) {
+        cartItems.innerHTML = '<p class="text-gray-400 text-center py-8">Keranjang kosong</p>';
+      } else {
+        cartItems.innerHTML = cart.map(item => `
+          <div class="glass rounded-lg p-3 flex items-center justify-between">
+            <div class="flex-1">
+              <div class="font-semibold text-sm">${item.name}</div>
+              <div class="text-purple-400 font-bold">Rp ${item.price.toLocaleString('id-ID')}</div>
+            </div>
+            <button onclick="removeFromCart(${item.id})" class="text-red-400 hover:text-red-300">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        `).join('');
+      }
+      
+      document.getElementById('cartSubtotal').textContent = `Rp ${subtotal.toLocaleString('id-ID')}`;
+      document.getElementById('cartTotal').textContent = `Rp ${subtotal.toLocaleString('id-ID')}`;
+    }
+
+    function toggleCart() {
+      document.getElementById('cartSidebar').classList.toggle('translate-x-full');
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        showToast('Keranjang masih kosong!', 'error');
+        return;
+      }
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      const items = cart.map(i => `- ${i.name}: Rp ${i.price.toLocaleString('id-ID')}`).join('%0A');
+      const waText = `Halo min, mau order:%0A%0A${items}%0A%0ATotal: Rp ${total.toLocaleString('id-ID')}%0A%0AMohon diproses ya 🙏`;
+      window.open(`https://wa.me/6282310513572?text=${waText}`, '_blank');
+    }
+
+    // Modal Functions
+    function showModal(content) {
+      document.getElementById('modalContent').innerHTML = content;
+      document.getElementById('modal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('active');
+    }
+
+    function showLogin() {
+      showModal(`
+        <h3 class="text-2xl font-bold font-orbitron mb-6">LOGIN / REGISTER</h3>
+        <input type="text" placeholder="EMAIL ATAU USERNAME" class="w-full bg-dark3 border border-purple-500/30 rounded-lg px-4 py-3 mb-4 focus:outline-none focus:border-purple-500 font-orbitron text-white">
+        <input type="password" placeholder="PASSWORD" class="w-full bg-dark3 border border-purple-500/30 rounded-lg px-4 py-3 mb-6 focus:outline-none focus:border-purple-500 font-orbitron text-white">
+        <button class="btn-gradient w-full py-3 rounded-lg font-bold font-orbitron">LOGIN</button>
+        <button onclick="closeModal()" class="glass w-full py-3 rounded-lg font-bold font-orbitron mt-3">TUTUP</button>
+      `);
+    }
+
+    function showContact() {
+      showModal(`
+        <h3 class="text-2xl font-bold font-orbitron mb-6">HUBUNGI CUSTOMER SERVICE</h3>
+        <div class="space-y-3 mb-6">
+          <a href="https://wa.me/6282310513572" target="_blank" class="glass p-4 rounded-lg flex items-center gap-3 hover:glow transition">
+            <i class="fab fa-whatsapp text-2xl text-green-400"></i>
+            <div>
+              <div class="font-bold">WhatsApp</div>
+              <div class="text-sm text-gray-400">+62 823-1051-3572</div>
+            </div>
+          </a>
+          <a href="https://t.me/iannvanmeijr" target="_blank" class="glass p-4 rounded-lg flex items-center gap-3 hover:glow transition">
+            <i class="fab fa-telegram text-2xl text-blue-400"></i>
+            <div>
+              <div class="font-bold">Telegram</div>
+              <div class="text-sm text-gray-400">@iannvanmeijr</div>
+            </div>
+          </a>
+        </div>
+        <button onclick="closeModal()" class="glass w-full py-3 rounded-lg font-bold font-orbitron">TUTUP</button>
+      `);
+    }
+
+    function showFAQ() {
+      showModal(`
+        <h3 class="text-2xl font-bold font-orbitron mb-6">FAQ</h3>
+        <div class="space-y-4 text-sm">
+          <div class="glass p-4 rounded-lg">
+            <div class="font-bold text-purple-400 mb-1">Q: Akun aman gak?</div>
+            <div class="text-gray-400">A: Aman 100%. Akun pribadi, bukan hasil HB. Garansi uang kembali kalau ke-HB.</div>
+          </div>
+          <div class="glass p-4 rounded-lg">
+            <div class="font-bold text-purple-400 mb-1">Q: Proses WDP berapa lama?</div>
+            <div class="text-gray-400">A: 1-5 menit setelah bayar. Langsung masuk via ID.</div>
+          </div>
+          <div class="glass p-4 rounded-lg">
+            <div class="font-bold text-purple-400 mb-1">Q: Bisa COD?</div>
+            <div class="text-gray-400">A: Belum bisa. Pembayaran via TF/DANA/OVO/QRIS aja.</div>
+          </div>
+        <button onclick="closeModal()" class="glass w-full py-3 rounded-lg font-bold font-orbitron mt-6">TUTUP</button>
+      `);
+    }
+
+    function showToast(msg, type = 'success') {
+      const toast = document.createElement('div');
+      toast.className = `fixed bottom-6 right-6 glass px-6 py-3 rounded-lg glow z-50 font-orbitron font-bold ${type === 'error' ? 'border-red-500' : 'border-green-500'}`;
+      toast.innerHTML = `<i class="fas fa-${type === 'error' ? 'exclamation-circle text-red-400' : 'check-circle text-green-400'} mr-2"></i>${msg}`;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    // Close modal when clicking outside
+    document.getElementById('modal').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+
+    // Init
+    renderProducts();
+    renderDiamonds();
+    renderJoki();
+    updateCart();
+    showPage('home');
+  </script>
+</body>
+</html>
